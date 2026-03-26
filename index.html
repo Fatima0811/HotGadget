@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Hunter</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .phone-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            justify-items: center;
+            gap: 40px;
+            padding: 50px;
+        }
+        /* Responsive design for mobile */
+        @media (max-width: 900px) {
+            .phone-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .phone-cards { grid-template-columns: repeat(1, 1fr); }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>Hot Gadgets</h2>
+    <button class="signup">SIGN UP</button>
+</nav>
+
+<section class="hero">
+    <h1>Apple Iphone 13 Pro Max</h1>
+    <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour.</p>
+    <button class="buy-btn">BUY NOW</button>
+    <div class="phones">
+        <img src="one.png" class="phone left">
+        <img src="two.png" class="phone center">
+        <img src="one.png" class="phone right">
+    </div>
+</section>
+
+<section class="search-section">
+    <h2>Search Your Phone</h2>
+    <div class="search-box">
+        <input id="search-field" type="text" placeholder="e.g. oppo, samsung, iphone">
+        <button onclick="handleSearch()">SEARCH</button>
+    </div>
+</section>
+
+<section id="phone-container" class="phone-cards">
+    <div class="card">
+        <img src="three.jpg">
+        <h3>iPhone 13 mini</h3>
+        <p>There are many variations of passages of available, but the majority have suffered</p>
+        <button class="details-btn">SHOW DETAILS</button>
+    </div>
+
+    <div class="card">
+        <img src="four.jpg">
+        <h3>iPhone 13 Pro</h3>
+        <p>There are many variations of passages of available, but the majority have suffered</p>
+        <button class="details-btn">SHOW DETAILS</button>
+    </div>
+
+    <div class="card">
+        <img src="five.jpg">
+        <h3>iPhone 13 Pro Max</h3>
+        <p>There are many variations of passages of available, but the majority have suffered</p>
+        <button class="details-btn">SHOW DETAILS</button>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <h1>#</h1>
+        <h3>Hot Gadgets BD</h3>
+        <p>Providing reliable tech items since 1992</p>
+        <p>Copyright © 2023 - All right reserved</p>
+        <div class="social-icons">
+            <i class="icon">🐦</i>
+            <i class="icon">▶</i>
+            <i class="icon">f</i>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const loadPhone = async (searchText) => {
+        const res = await fetch(`https://openapi.programming-hero.com/api/phones?search=${searchText}`);
+        const data = await res.json();
+        const phones = data.data;
+        displayPhones(phones);
+    }
+
+    const displayPhones = phones => {
+        const phoneContainer = document.getElementById('phone-container');
+        
+       
+        phoneContainer.innerHTML = '';
+
+        phones.forEach(phone => {
+            const phoneCard = document.createElement('div');
+            phoneCard.classList = `card`;
+            phoneCard.innerHTML = `
+                <img src="${phone.image}">
+                <h3>${phone.phone_name}</h3>
+                <p>There are many variations of passages of available, but the majority have suffered</p>
+                <button class="details-btn">SHOW DETAILS</button>
+            `;
+            phoneContainer.appendChild(phoneCard);
+        });
+    }
+
+    const handleSearch = () => {
+        const searchField = document.getElementById('search-field');
+        const searchText = searchField.value;
+        if(searchText !== "") {
+            loadPhone(searchText);
+        }
+    }
+</script>
+
+</body>
+</html>
